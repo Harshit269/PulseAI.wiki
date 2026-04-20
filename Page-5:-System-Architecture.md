@@ -1,5 +1,6 @@
 Architecture Diagram
-Flowchart
+```mermaid
+flowchart TD
     A([User Message]) --> B[Intent Classifier\nllama-3.1-8b-instant]
     B -->|CHAT| G[Response Generation\nllama-3.3-70b-versatile]
     B -->|MEDICAL| C[Embedding\nall-MiniLM-L6-v2 via HuggingFace\nQuery only — not context]
@@ -9,7 +10,7 @@ Flowchart
     G --> H[SSE Stream\nText tokens]
     G --> I[PubMed Source Citations]
     G --> J[Doctor Contact Card]
-
+```
 Component Descriptions
 
 Frontend (frontend/index.html)
