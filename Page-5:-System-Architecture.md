@@ -1,47 +1,14 @@
-User Message
-│
-▼
-┌─────────────────────────────────┐
-│        Intent Classifier        │
-│   llama-3.1-8b-instant (Groq)   │
-│   MEDICAL ──────────► CHAT      │
-└──────────┬──────────────────────┘
-│ MEDICAL only
-▼
-┌─────────────────────────────────┐
-│     Embedding (HuggingFace)     │
-│   all-MiniLM-L6-v2 (384-dim)   │
-│   query only — not context      │
-└──────────┬──────────────────────┘
-│
-▼
-┌─────────────────────────────────┐
-│      Pinecone Vector Search     │
-│   top-10 candidates retrieved   │
-│   cosine similarity ≥ 0.3       │
-└──────────┬──────────────────────┘
-│
-▼
-┌─────────────────────────────────┐
-│         LLM Reranker            │
-│   llama-3.1-8b-instant scores  │
-│   each chunk 0–10, top 3 kept  │
-└──────────┬──────────────────────┘
-│
-▼
-┌─────────────────────────────────┐
-│      Response Generation        │
-│  llama-3.3-70b-versatile (Groq) │
-│  full conversation history      │
-│  streamed via SSE               │
-└──────────┬──────────────────────┘
-│
-▼
-Streaming response tokens
-
-PubMed source citations
-Doctor contact card
-
+Architecture Diagram
+Flowchart
+    A([User Message]) --> B[Intent Classifier\nllama-3.1-8b-instant]
+    B -->|CHAT| G[Response Generation\nllama-3.3-70b-versatile]
+    B -->|MEDICAL| C[Embedding\nall-MiniLM-L6-v2 via HuggingFace\nQuery only — not context]
+    C --> D[Pinecone Vector Search\nTop-10 candidates\nCosine similarity ≥ 0.3]
+    D --> E[LLM Reranker\nllama-3.1-8b-instant\nScores each chunk 0–10\nTop 3 selected]
+    E --> G
+    G --> H[SSE Stream\nText tokens]
+    G --> I[PubMed Source Citations]
+    G --> J[Doctor Contact Card]
 
 Component Descriptions
 
